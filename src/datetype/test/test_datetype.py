@@ -91,7 +91,7 @@ class DateTypeTests(TestCase):
         """
         from zoneinfo import ZoneInfo
 
-        zi = ZoneInfo("US/Pacific")
+        zi = ZoneInfo("America/Los_Angeles")
         stddt = datetime(2025, 2, 13, 15, 35, 13, 574354, tzinfo=zi)
         awareified = aware(stddt)
         self.assertIs(awareified.tzinfo, zi)
@@ -101,7 +101,7 @@ class DateTypeTests(TestCase):
     def test_differing_zone_subtract(self) -> None:
         from zoneinfo import ZoneInfo
 
-        zi = ZoneInfo("US/Pacific")
+        zi = ZoneInfo("America/Los_Angeles")
         stddt = datetime(2025, 2, 13, 15, 35, 13, 574354, tzinfo=zi)
         inutc = stddt.astimezone(timezone.utc)
 
